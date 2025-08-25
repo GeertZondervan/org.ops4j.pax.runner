@@ -82,12 +82,28 @@ public interface PlatformContext
     String getSystemPackages();
 
     /**
-     * Sets the system packages tht will be exported by the framework.
+     * Sets the system packages that will be exported by the framework.
      * System packages must be a comma separated list of system packages.
      *
      * @param packageList comma separated list of system packages
      */
     void setSystemPackages( String packageList );
+
+    /**
+     * Returns the list of extra system packages. These packages will append the default system packages.
+     * System packages must be a comma separated list of system packages.
+     *
+     * @return a list of extra system packages
+     */
+    String getSystemPackagesExtra();
+
+    /**
+     * Sets the extra system packages that will be exported by the framework.
+     * System packages must be a comma separated list of system packages.
+     *
+     * @param packageList comma separated list of system packages
+     */
+    void setSystemPackagesExtra( String packageList );
 
     /**
      * Returns the configuration.

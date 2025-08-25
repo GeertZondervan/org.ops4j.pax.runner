@@ -74,11 +74,21 @@ public interface Configuration
 
     /**
      * Returns the system packages option - optional; a comma separated list of packages that should be exported by the
-     * framework bundles, in addition to the standard packages list.
+     * framework bundles, in addition to the standard packages list. If specified, it will **replace** the default
+     * set of system packages provided by the OSGi framework with the given list.
      *
      * @return value of system packages option
      */
     String getSystemPackages();
+
+    /**
+     * Returns the system packages extra option - optional; a comma separated list of packages that should be exported by the
+     * framework bundles, in addition to the standard packages list. Unlike {@link #getSystemPackages()}, this list
+     * does not replace the framework defaults but is instead **appended** to the existing set of system packages.
+     *
+     * @return value of system packages extra option
+     */
+    String getSystemPackagesExtra();
 
     /**
      * Returns the java version option - optional; the targeted version for the platform. Default is the same version

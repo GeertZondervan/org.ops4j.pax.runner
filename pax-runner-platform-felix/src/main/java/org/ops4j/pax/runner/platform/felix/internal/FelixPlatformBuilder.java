@@ -157,7 +157,10 @@ public abstract class FelixPlatformBuilder
             this.appendFrameworkStorage( context, writer );
             // execution environments
             {
-                writer.append( Constants.FRAMEWORK_EXECUTIONENVIRONMENT, context.getExecutionEnvironment() );
+                final String executionEnvironment = context.getExecutionEnvironment();
+                if (executionEnvironment != null && !executionEnvironment.trim().isEmpty()) {
+                    writer.append(Constants.FRAMEWORK_EXECUTIONENVIRONMENT, context.getExecutionEnvironment());
+                }
             }
             // boot delegation packages
             {
@@ -169,7 +172,21 @@ public abstract class FelixPlatformBuilder
             }
             // system packages
             {
-                writer.append( Constants.FRAMEWORK_SYSTEMPACKAGES, context.getSystemPackages() );
+                final String systemPackages = context.getSystemPackages();
+                if (systemPackages != null && !systemPackages.trim().isEmpty()) {
+                    writer.append(Constants.FRAMEWORK_SYSTEMPACKAGES, context.getSystemPackages());
+                } else {
+                    LOGGER.debug( "No system packages found in Platform Context. Not adding system packages to ini file.");
+                }
+            }
+            // system packages extra
+            {
+                final String systemPackagesExtra = context.getSystemPackagesExtra();
+                if (systemPackagesExtra != null && !systemPackagesExtra.trim().isEmpty()) {
+                    writer.append(Constants.FRAMEWORK_SYSTEMPACKAGES_EXTRA, context.getSystemPackagesExtra());
+                } else {
+                    LOGGER.debug( "No extra system packages found in Platform Context. Not adding system packages to ini file.");
+                }
             }
 
             if( bundles != null && bundles.size() > 0 )

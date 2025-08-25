@@ -53,6 +53,29 @@ public interface PlatformDefinition
     String getPackages();
 
     /**
+     * Returns a comma-separated list of extra system packages required by the platform.
+     * <p>
+     * According to the OSGi specification, there are two separate framework properties that
+     * control system packages:
+     * <ul>
+     *   <li>{@code org.osgi.framework.system.packages} – the base list of system packages.</li>
+     *   <li>{@code org.osgi.framework.system.packages.extra} – an extension list that augments the base list.</li>
+     * </ul>
+     * This method corresponds to the {@code system.packages.extra} property. The packages returned here
+     * will not replace the default system packages but will be <em>added on top</em> of those already defined
+     * by the OSGi framework or specified in {@link #getPackages()}.
+     * <p>
+     * In short:
+     * <ul>
+     *   <li>{@link #getPackages()} → maps to {@code org.osgi.framework.system.packages}.</li>
+     *   <li>{@link #getPackagesExtra()} → maps to {@code org.osgi.framework.system.packages.extra}.</li>
+     * </ul>
+     *
+     * @return a comma-separated list of extra system packages to be appended to the OSGi environment
+     */
+    String getPackagesExtra();
+
+    /**
      * Returns a list of bundles to be installed as part of the platform.
      * If profile name is null or empty will return the default profile.
      *

@@ -30,6 +30,18 @@
         <groupId>org.apache.felix</groupId>
         <artifactId>maven-bundle-plugin</artifactId>
       </plugin>
+
+      <!-- TODO: Update URLUtils to remove reflective access to java.net.URL.factory.
+            Once fixed, this add-opens can be removed.
+            Currently required because tests reflectively access URL.factory, which is blocked in Java 9+. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version> <!-- use your current version -->
+        <configuration>
+          <argLine>--add-opens java.base/java.net=ALL-UNNAMED</argLine>
+        </configuration>
+      </plugin>
     </plugins>
   </build>
 

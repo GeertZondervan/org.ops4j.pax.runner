@@ -49,6 +49,10 @@ class ExecutionEnvironment
      */
     private final String m_systemPackages;
     /**
+     * Comma separated list of extra system packages.
+     */
+    private final String m_systemPackagesExtra;
+    /**
      * Comma separated list of execution environments.
      */
     private final String m_executionEnvironment;
@@ -66,6 +70,7 @@ class ExecutionEnvironment
     {
         // we make an union of the packages form each ee so let's have a unique set for it
         final Set<String> uniquePackages = new TreeSet<String>( );
+        final Set<String> uniquePackagesExtra = new TreeSet<String>( );
         final Set<String> uniqueEE = new TreeSet<String>();
 
         for( String segment : ee.split( "," ) )
@@ -81,6 +86,12 @@ class ExecutionEnvironment
                     uniquePackages.addAll( Arrays.asList( systemPackagesProp.split( "," ) ) );
                 }
 
+                final String systemPackagesExtraProp = profile.getProperty( Constants.FRAMEWORK_SYSTEMPACKAGES_EXTRA, "" );
+                if( systemPackagesExtraProp != null && systemPackagesExtraProp.trim().length() > 0 )
+                {
+                    uniquePackagesExtra.addAll( Arrays.asList( systemPackagesExtraProp.split( "," ) ) );
+                }
+
                 final String eeProp = profile.getProperty( Constants.FRAMEWORK_EXECUTIONENVIRONMENT, "" );
                 if( eeProp != null && eeProp.trim().length() > 0 )
                 {
@@ -93,17 +104,28 @@ class ExecutionEnvironment
             }
         }
         m_systemPackages = join( uniquePackages, "," );
+        m_systemPackagesExtra = join( uniquePackagesExtra, "," );
         m_executionEnvironment = join( uniqueEE, "," );
     }
 
     /**
-     * Returns teh system packages.
+     * Returns the system packages.
      *
      * @return a comma separated list of system packages combined from all execution environments.
      */
     public String getSystemPackages()
     {
         return m_systemPackages;
+    }
+
+    /**
+     * Returns the extra system packages.
+     *
+     * @return a comma separated list of extra system packages combined from all execution environments.
+     */
+    public String getSystemPackagesExtra()
+    {
+        return m_systemPackagesExtra;
     }
 
     /**

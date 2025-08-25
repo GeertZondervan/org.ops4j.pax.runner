@@ -173,9 +173,20 @@ public class PlatformImpl
         );
         context.setBundles( bundlesToInstall );
         final ExecutionEnvironment ee = new ExecutionEnvironment( configuration.getExecutionEnvironment() );
+
+        // PAX Runner can be configured in several ways: via an Execution Environment file,
+        // command-line/parameter options, or a platform definition file (XML).
+        // Since multiple configuration sources can be active at the same time,
+        // we collect system packages (and extra system packages) from all of them.
+        String sysPckages =  createPackageList( ee.getSystemPackages(), configuration.getSystemPackages(), definition.getPackages() );
         context.setSystemPackages(
-            createPackageList( ee.getSystemPackages(), configuration.getSystemPackages(), definition.getPackages() )
+                sysPckages
         );
+
+        context.setSystemPackagesExtra(
+                createPackageList( ee.getSystemPackagesExtra(), configuration.getSystemPackagesExtra(), definition.getPackagesExtra() )
+        );
+
         context.setExecutionEnvironment( ee.getExecutionEnvironment() );
 
         // and then ask the platform builder to prepare platform for start up (e.g. create configuration file)
@@ -841,10 +852,11 @@ public class PlatformImpl
                                       final String platformPackages )
     {
         final StringBuilder packages = new StringBuilder();
-        packages.append( eePackages );
-
+        if (eePackages != null && !eePackages.trim().isEmpty()) {
+            packages.append(eePackages);
+        }
         // append used defined packages
-        if ( userPackages != null && userPackages.trim().length() > 0 )
+        if ( userPackages != null && !userPackages.trim().isEmpty())
         {
             if ( packages.length() > 0 )
             {
@@ -853,7 +865,7 @@ public class PlatformImpl
             packages.append( userPackages );
         }
         // append platform specific packages
-        if ( platformPackages != null && platformPackages.trim().length() > 0 )
+        if ( platformPackages != null && !platformPackages.trim().isEmpty())
         {
             if ( packages.length() > 0 )
             {
@@ -861,7 +873,13 @@ public class PlatformImpl
             }
             packages.append( platformPackages );
         }
-        return packages.toString();
+
+        String finalPackages = packages.toString();
+        if (finalPackages.isEmpty()) {
+            return null;
+        } else {
+            return packages.toString();
+        }
     }
 
     /**

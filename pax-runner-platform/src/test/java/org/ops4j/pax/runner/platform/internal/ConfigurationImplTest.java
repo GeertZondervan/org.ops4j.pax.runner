@@ -124,6 +124,19 @@ public class ConfigurationImplTest
 
     // normal flow
     @Test
+    public void getSystemPackagesExtra()
+    {
+        PropertyResolver propertyResolver = createMock( PropertyResolver.class );
+        expect( propertyResolver.get( "org.ops4j.pax.runner.platform.systemPackagesExtra" ) ).andReturn( "systemPackagesExtra" );
+
+        replay( propertyResolver );
+        Configuration config = new ConfigurationImpl( propertyResolver );
+        assertEquals( "System packages Extra", "systemPackagesExtra", config.getSystemPackagesExtra() );
+        verify( propertyResolver );
+    }
+
+    // normal flow
+    @Test
     public void getExecutionEnvironment()
     {
         PropertyResolver propertyResolver = createMock( PropertyResolver.class );

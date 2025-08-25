@@ -65,6 +65,10 @@ public class PlatformDefinitionImpl
      */
     private String m_packages;
     /**
+     * A comma separated list of extra packages.
+     */
+    private String m_packagesExtra;
+    /**
      * Mapping between profile name and extends.
      */
     private final Map<String, String> m_profiles;
@@ -111,6 +115,11 @@ public class PlatformDefinitionImpl
         if( m_packages != null )
         {
             m_packages = m_packages.replace( " ", "" ).replace( "\n", "" );
+        }
+        m_packagesExtra = XmlUtils.getTextContentOfElement( doc, "packagesExtra" );
+        if( m_packagesExtra != null )
+        {
+            m_packagesExtra = m_packagesExtra.replace( " ", "" ).replace( "\n", "" );
         }
         extractProfiles( doc, startLevel );
         if( m_profiles.size() == 0 )
@@ -252,6 +261,11 @@ public class PlatformDefinitionImpl
     public String getPackages()
     {
         return m_packages;
+    }
+
+    @Override
+    public String getPackagesExtra() {
+        return m_packagesExtra;
     }
 
     /**

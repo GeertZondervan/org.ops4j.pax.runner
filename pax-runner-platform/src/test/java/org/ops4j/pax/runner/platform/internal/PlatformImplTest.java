@@ -174,13 +174,16 @@ public class PlatformImplTest
         expect( m_config.getProfiles() ).andReturn( null );
         expect( m_config.getExecutionEnvironment() ).andReturn( "NONE" );
         expect( m_config.getSystemPackages() ).andReturn( null );
+        expect( m_config.getSystemPackagesExtra() ).andReturn( null );
         expect( m_config.getVMOptions() ).andReturn( new String[]{ "-Xmx512m", "-Xms128m" } );
         expect( m_config.validateBundles() ).andReturn( true ).anyTimes();
         expect( m_config.skipInvalidBundles() ).andReturn( false ).anyTimes();
         expect( m_context.getFilePathStrategy() ).andReturn( filePathStrategy );
         expect( filePathStrategy.normalizeAsPath( (File) notNull() ) ).andReturn( null );
         expect( ( m_definition.getPackages() ) ).andReturn( null );
-        m_context.setSystemPackages( "" );
+        expect( ( m_definition.getPackagesExtra() ) ).andReturn( null );
+        m_context.setSystemPackages( null );
+        m_context.setSystemPackagesExtra( null );
         m_context.setExecutionEnvironment( "" );
         expect( m_builder.getVMOptions( m_context ) ).andReturn( new String[]{ "-Dproperty=value" } );
         expect( m_config.getEnvOptions( ) ).andReturn( new String[]{ } ).times( 2 );

@@ -34,6 +34,10 @@ public interface ServiceConstants
      */
     static final String CONFIG_SYSTEM_PACKAGES = PID + ".systemPackages";
     /**
+     * System packages extra configuration property name.
+     */
+    static final String CONFIG_SYSTEM_PACKAGES_EXTRA = PID + ".systemPackagesExtra";
+    /**
      * Execution environment configuration property name.
      */
     static final String CONFIG_EXECUTION_ENV = PID + ".ee";

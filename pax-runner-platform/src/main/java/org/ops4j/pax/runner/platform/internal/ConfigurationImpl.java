@@ -227,12 +227,31 @@ public class ConfigurationImpl
     {
         if( !contains( ServiceConstants.CONFIG_SYSTEM_PACKAGES ) )
         {
-            return set(
-                ServiceConstants.CONFIG_SYSTEM_PACKAGES,
-                m_propertyResolver.get( ServiceConstants.CONFIG_SYSTEM_PACKAGES )
-            );
+            String sysPackages = m_propertyResolver.get( ServiceConstants.CONFIG_SYSTEM_PACKAGES );
+            if (sysPackages != null && !sysPackages.isEmpty()) {
+                return set(
+                        ServiceConstants.CONFIG_SYSTEM_PACKAGES, sysPackages
+                );
+            }
         }
         return get( ServiceConstants.CONFIG_SYSTEM_PACKAGES );
+    }
+
+    /**
+     * @see Configuration#getSystemPackagesExtra() ()
+     */
+    public String getSystemPackagesExtra()
+    {
+        if( !contains( ServiceConstants.CONFIG_SYSTEM_PACKAGES_EXTRA ) )
+        {
+            String sysPackagesExtra = m_propertyResolver.get( ServiceConstants.CONFIG_SYSTEM_PACKAGES_EXTRA );
+            if (sysPackagesExtra != null && !sysPackagesExtra.isEmpty()) {
+                return set(
+                        ServiceConstants.CONFIG_SYSTEM_PACKAGES_EXTRA, sysPackagesExtra
+                );
+            }
+        }
+        return get( ServiceConstants.CONFIG_SYSTEM_PACKAGES_EXTRA );
     }
 
     /**

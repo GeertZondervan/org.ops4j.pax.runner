@@ -33,6 +33,7 @@ public class PlatformContextImpl
     private File m_workingDirectory;
     private Properties m_properties;
     private String m_systemPackages;
+    private String m_systemPackagesExtra;
     private Configuration m_configuration;
     private String m_executionEnvironment;
     private FilePathStrategy m_filePathStrategy;
@@ -99,6 +100,15 @@ public class PlatformContextImpl
     public void setSystemPackages( final String systemPackages )
     {
         m_systemPackages = systemPackages;
+    }
+
+    public String getSystemPackagesExtra() {
+        return m_systemPackagesExtra;
+    }
+
+    public void setSystemPackagesExtra( final String systemPackagesExtra )
+    {
+        m_systemPackagesExtra = systemPackagesExtra;
     }
 
     /**

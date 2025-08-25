@@ -98,4 +98,21 @@ public class ExecutionEnvironmentTest
         );
     }
 
+    // test returned extra packages when there are more EEs
+    @Test
+    public void createExtraPackageListWithMoreEEs()
+            throws Exception
+    {
+
+        assertEquals(
+                "System packages extra",
+                "system.package.extra.1,system.package.extra.2,system.package.extra.3",
+                new ExecutionEnvironment(
+                        FileUtils.getFileFromClasspath( "platform/systemPackages.profile" ).toURL().toExternalForm()
+                                + ","
+                                + FileUtils.getFileFromClasspath( "platform/systemPackages2.profile" ).toURL().toExternalForm()
+                ).getSystemPackagesExtra()
+        );
+    }
+
 }
