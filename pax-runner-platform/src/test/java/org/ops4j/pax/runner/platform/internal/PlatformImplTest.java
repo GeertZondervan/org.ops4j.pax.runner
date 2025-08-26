@@ -182,8 +182,8 @@ public class PlatformImplTest
         expect( filePathStrategy.normalizeAsPath( (File) notNull() ) ).andReturn( null );
         expect( ( m_definition.getPackages() ) ).andReturn( null );
         expect( ( m_definition.getPackagesExtra() ) ).andReturn( null );
-        m_context.setSystemPackages( null );
-        m_context.setSystemPackagesExtra( null );
+        m_context.setSystemPackages( "" );
+        m_context.setSystemPackagesExtra( "" );
         m_context.setExecutionEnvironment( "" );
         expect( m_builder.getVMOptions( m_context ) ).andReturn( new String[]{ "-Dproperty=value" } );
         expect( m_config.getEnvOptions( ) ).andReturn( new String[]{ } ).times( 2 );

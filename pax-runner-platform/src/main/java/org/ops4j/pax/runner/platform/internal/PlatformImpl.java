@@ -178,9 +178,8 @@ public class PlatformImpl
         // command-line/parameter options, or a platform definition file (XML).
         // Since multiple configuration sources can be active at the same time,
         // we collect system packages (and extra system packages) from all of them.
-        String sysPckages =  createPackageList( ee.getSystemPackages(), configuration.getSystemPackages(), definition.getPackages() );
         context.setSystemPackages(
-                sysPckages
+                createPackageList( ee.getSystemPackages(), configuration.getSystemPackages(), definition.getPackages() )
         );
 
         context.setSystemPackagesExtra(
@@ -836,16 +835,22 @@ public class PlatformImpl
     }
 
     /**
-     * Returns a comma separated list of system packages, constructed from:<br/>
-     * 1. execution envoronment packages<br/>
-     * 2. + additional packages from systemPackages option<br/>
-     * 3. + list of packages contributed by the platform (see felix case)
+     * Builds a comma-separated list of system packages from three sources:
+     * <ol>
+     *   <li>Execution environment packages</li>
+     *   <li>User-defined packages (from the {@code systemPackages} option)</li>
+     *   <li>Platform-contributed packages (see felix case)</li>
+     * </ol>
+     *
+     * <p>If all three inputs are {@code null} or empty, this method returns an empty string.
+     * It is the responsibility of the platform-specific builder class
+     * (e.g., {@code FelixPlatformBuilder}, {@code EquinoxPlatformBuilder})
+     * to decide how to handle this case.</p>
      *
      * @param eePackages       execution environment packages
-     * @param userPackages     user defined packages
-     * @param platformPackages platform defined packages
-     *
-     * @return comma separated list of packages
+     * @param userPackages     user-defined packages
+     * @param platformPackages platform-defined packages
+     * @return a comma-separated list of packages, or an empty string if none are provided
      */
     private String createPackageList( final String eePackages,
                                       final String userPackages,
@@ -873,13 +878,9 @@ public class PlatformImpl
             }
             packages.append( platformPackages );
         }
-
-        String finalPackages = packages.toString();
-        if (finalPackages.isEmpty()) {
-            return null;
-        } else {
-            return packages.toString();
-        }
+        
+        // Returns empty string if the StringBuilder has not been appended.
+        return packages.toString();
     }
 
     /**

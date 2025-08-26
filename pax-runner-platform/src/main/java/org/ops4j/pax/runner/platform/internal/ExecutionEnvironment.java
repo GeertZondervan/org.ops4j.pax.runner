@@ -45,15 +45,15 @@ class ExecutionEnvironment
      */
     private static final String EE_FILES_ROOT = "META-INF/platform/ee/";
     /**
-     * Comma separated list of system packages.
+     * Comma separated list of system packages. Can be an empty String.
      */
     private final String m_systemPackages;
     /**
-     * Comma separated list of extra system packages.
+     * Comma separated list of extra system packages. Can be an empty String.
      */
     private final String m_systemPackagesExtra;
     /**
-     * Comma separated list of execution environments.
+     * Comma separated list of execution environments. Can be an empty String.
      */
     private final String m_executionEnvironment;
 
@@ -150,11 +150,14 @@ class ExecutionEnvironment
     private URL discoverExecutionEnvironmentURL( final String ee )
         throws PlatformException
     {
+        System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>> ee " + ee);
+
         URL url;
         final String relativeFileName = getEEMAppings().get( ee.toUpperCase() );
         if( relativeFileName != null )
         {
             url = this.getClass().getClassLoader().getResource( EE_FILES_ROOT + relativeFileName );
+            System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>> " + url);
             if( url == null )
             {
                 throw new PlatformException( "Execution environment [" + ee + "] not supported" );
