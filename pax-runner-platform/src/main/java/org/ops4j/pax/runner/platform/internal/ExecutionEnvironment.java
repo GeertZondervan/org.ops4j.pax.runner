@@ -150,14 +150,11 @@ class ExecutionEnvironment
     private URL discoverExecutionEnvironmentURL( final String ee )
         throws PlatformException
     {
-        System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>> ee " + ee);
-
         URL url;
         final String relativeFileName = getEEMAppings().get( ee.toUpperCase() );
         if( relativeFileName != null )
         {
             url = this.getClass().getClassLoader().getResource( EE_FILES_ROOT + relativeFileName );
-            System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>> " + url);
             if( url == null )
             {
                 throw new PlatformException( "Execution environment [" + ee + "] not supported" );
